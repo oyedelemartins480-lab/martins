@@ -2,9 +2,9 @@ export const SITE = {
   url: "https://martins.wmars.live",
   name: "Martins Oyedele",
   legalName: "Oyedele Martins Samuel",
-  title: "Martins Oyedele | Computer Science Student & Builder, Nigeria",
+  title: "Martins Oyedele | Builder of technology for Africa's biggest problems",
   description:
-    "Martins Oyedele (Oyedele Martins Samuel) is a computer science student at the University of Lagos, Nigeria, building technology for Africa's biggest problems, from fintech to agritech and beyond.",
+    "Martins Oyedele (Oyedele Martins Samuel) is a computer science student in Lagos building technology for Africa's biggest pain points, from fintech to agritech and beyond.",
   portfolio: "https://wmars.live",
   writing: "https://wmars.live", // TODO: point at the portfolio's writing route when it exists, e.g. /writing
   company: "https://corp.wmars.live",

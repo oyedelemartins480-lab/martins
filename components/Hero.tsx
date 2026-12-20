@@ -18,7 +18,7 @@ export function Hero() {
         />
         <Reveal delay={0.5}>
           <p className="mt-6 max-w-2xl text-base sm:mt-8 sm:text-xl text-[var(--color-muted)] sm:text-xl">
-            I&apos;m Oyedele Martins Samuel, a computer science student in Lagos, Nigeria, building technology for
+            I&apos;m Oyedele Martins Samuel, a computer science student in Lagos building technology for
             Africa&apos;s biggest pain points, from fintech to agritech and beyond.
           </p>
         </Reveal>

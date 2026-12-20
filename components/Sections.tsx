@@ -198,7 +198,6 @@ export function Footer() {
           <img src="/mars-logo.svg" alt="MARS" width={140} height={53} className="h-10 w-auto" />
           <p className="font-display mt-3 text-lg font-extrabold">Martins Oyedele</p>
           <p className="mt-1 text-sm text-[var(--color-subtle)]">Oyedele Martins Samuel · Lagos, Nigeria</p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--color-subtle)]">Martins Oyedele is a computer science student at the University of Lagos (UNILAG), Nigeria, building fintech and agritech tools such as Checkam, Billam and Runway for African problems.</p>
         </div>
         <ul className="grid grid-cols-2 gap-2 text-sm sm:flex sm:flex-wrap sm:gap-x-2 sm:gap-y-1">
           {links.map(([n, h]) => (
