@@ -194,7 +194,9 @@ export function Footer() {
     <footer className="border-t border-[var(--color-line)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="font-display text-xl font-extrabold">Martins Oyedele</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/mars-logo.svg" alt="MARS" width={140} height={53} className="h-10 w-auto" />
+          <p className="font-display mt-3 text-lg font-extrabold">Martins Oyedele</p>
           <p className="mt-1 text-sm text-[var(--color-subtle)]">Oyedele Martins Samuel · Lagos, Nigeria</p>
         </div>
         <ul className="grid grid-cols-2 gap-2 text-sm sm:flex sm:flex-wrap sm:gap-x-2 sm:gap-y-1">
