@@ -23,11 +23,12 @@ const jsonLd = {
       name: SITE.name,
       alternateName: [SITE.legalName, "MARS"],
       url: SITE.url,
-      jobTitle: "Computer science student and builder",
+      jobTitle: "Computer science student and software builder in Nigeria",
       description: SITE.description,
       address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
-      alumniOf: { "@type": "CollegeOrUniversity", name: "University of Lagos" },
-      knowsAbout: ["Fintech", "Agritech", "Software engineering", "Backend engineering"],
+      affiliation: { "@type": "CollegeOrUniversity", name: "University of Lagos" },
+      nationality: { "@type": "Country", name: "Nigeria" },
+      knowsAbout: ["Computer science", "Fintech", "Agritech", "Software engineering", "Backend engineering", "Technology in Nigeria and Africa"],
       sameAs: [SITE.portfolio, SITE.socials.github, SITE.socials.linkedin, SITE.socials.instagram, SITE.socials.x, SITE.socials.youtube, SITE.socials.links],
     },
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { "@id": `${SITE.url}/#person` } },
@@ -36,7 +37,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-NG">
       <body className="grain">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#belief" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-black">Skip to content</a>
