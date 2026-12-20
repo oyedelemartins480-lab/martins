@@ -7,7 +7,7 @@ export const SITE = {
     "Martins Oyedele (Oyedele Martins Samuel) is a computer science student in Lagos building technology for Africa's biggest pain points, from fintech to agritech and beyond.",
   portfolio: "https://wmars.live",
   writing: "https://wmars.live", // TODO: point at the portfolio's writing route when it exists, e.g. /writing
-  company: "https://wmars.live",
+  company: "https://corp.wmars.live",
   email: "oyedelemartins65@gmail.com",
   whatsapp: "https://wa.link/85guw9",
   socials: {
