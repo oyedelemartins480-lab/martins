@@ -34,12 +34,21 @@ export async function POST(req: Request) {
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY)
     return NextResponse.json({ error: "The form isn't connected yet." }, { status: 503 });
 
-  const db = await fetch(`${SUPABASE_URL}/rest/v1/partner_messages`, {
-    method: "POST",
-    headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify(m),
+  const base = SUPABASE_URL.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+  const key = SUPABASE_SERVICE_ROLE_KEY.trim();
+  const headers: Record<string, string> = { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" };
+  // Legacy service_role keys are JWTs and go in Authorization too. New sb_secret_ keys are not JWTs and must only go in apikey.
+  if (!key.startsWith("sb_")) headers.Authorization = `Bearer ${key}`;
+
+  const db = await fetch(`${base}/rest/v1/partner_messages`, { method: "POST", headers, body: JSON.stringify(m) }).catch((e) => {
+    console.error("supabase insert network error:", e instanceof Error ? e.message : e);
+    return null;
   });
-  if (!db.ok) return NextResponse.json({ error: "Couldn't save your message." }, { status: 502 });
+  if (!db) return NextResponse.json({ error: "Couldn't reach the database (code net)." }, { status: 502 });
+  if (!db.ok) {
+    console.error("supabase insert failed:", db.status, (await db.text()).slice(0, 300)); // never logs the key
+    return NextResponse.json({ error: `Couldn't save your message (code ${db.status}).` }, { status: 502 });
+  }
 
   // Email alert is best-effort: the message is already saved.
   if (RESEND_API_KEY && NOTIFY_TO && NOTIFY_FROM) {
