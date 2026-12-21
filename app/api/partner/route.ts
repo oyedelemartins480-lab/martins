@@ -52,7 +52,7 @@ export async function POST(req: Request) {
 
   // Email alert is best-effort: the message is already saved.
   if (RESEND_API_KEY && NOTIFY_TO && NOTIFY_FROM) {
-    await fetch("https://api.resend.com/emails", {
+    const mail = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -60,7 +60,8 @@ export async function POST(req: Request) {
         subject: `New message from ${m.name} (${m.role})`,
         html: `<p><b>${esc(m.name)}</b> (${esc(m.role)}) · ${esc(m.email)}</p><p>${esc(m.building).replace(/\n/g, "<br>")}</p>${m.link ? `<p>Link: ${esc(m.link)}</p>` : ""}${m.how ? `<p>How: ${esc(m.how).replace(/\n/g, "<br>")}</p>` : ""}`,
       }),
-    }).catch(() => {});
+    }).catch((e) => { console.error("resend network error:", e instanceof Error ? e.message : e); return null; });
+    if (mail && !mail.ok) console.error("resend failed:", mail.status, (await mail.text()).slice(0, 300)); // never logs the key
   }
   return NextResponse.json({ ok: true });
 }
