@@ -2,14 +2,18 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 
+// What shows when the link is shared (WhatsApp, X, LinkedIn). Search-engine text is unchanged.
+const SHARE_TITLE = "Martins Oyedele | Building tech for Africa's biggest problems";
+const SHARE_DESC = "CS student in Lagos building fintech and agritech for Africa. See my live projects, how I build, and partner with me.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: SITE.title,
   description: SITE.description,
   alternates: { canonical: "/" },
   authors: [{ name: SITE.name, url: SITE.url }],
-  openGraph: { type: "website", url: SITE.url, siteName: SITE.name, title: SITE.title, description: SITE.description, locale: "en_NG" },
-  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description, creator: "@martinsoyedele_" },
+  openGraph: { type: "website", url: SITE.url, siteName: SITE.name, title: SHARE_TITLE, description: SHARE_DESC, locale: "en_NG", images: [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg", alt: SHARE_TITLE }] },
+  twitter: { card: "summary_large_image", title: SHARE_TITLE, description: SHARE_DESC, creator: "@martinsoyedele_", images: ["/og.jpg"] },
   robots: { index: true, follow: true },
 };
 export const viewport: Viewport = { themeColor: "#0a0a0b", colorScheme: "dark" };
