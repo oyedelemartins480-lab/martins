@@ -12,3 +12,8 @@ create table if not exists public.partner_messages (
 -- Locked down: no policies means the public anon key can read and write nothing.
 -- Only the server route (service role key) inserts rows.
 alter table public.partner_messages enable row level security;
+
+-- Newer Supabase projects don't auto-grant table access to the API roles.
+-- Only the server (service_role) may insert; anon/authenticated get nothing.
+grant usage on schema public to service_role;
+grant insert on table public.partner_messages to service_role;
