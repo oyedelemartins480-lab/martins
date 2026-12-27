@@ -56,7 +56,7 @@ export function PartnerForm() {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.15fr]">
       <div>
-        <p className="font-display text-[clamp(1.9rem,4.5vw,3.2rem)] font-extrabold leading-[1.05]">Building something for Africa? Let&apos;s talk.</p>
+        <p className="font-display text-[clamp(1.9rem,4.5vw,3.2rem)] font-black leading-[1.05]">Building something for Africa? Let&apos;s talk.</p>
         <p className="mt-5 max-w-md text-lg text-[var(--color-muted)]">
           I&apos;m looking for co-builders, domain experts (agriculture, logistics, finance, health), funders and mentors.
         </p>
@@ -67,9 +67,9 @@ export function PartnerForm() {
       </div>
 
       <form onSubmit={onSubmit} noValidate className="card min-w-0 space-y-5 p-6 sm:p-8" aria-label="Partner with me">
-        <fieldset>
+        <fieldset className="min-w-0">
           <legend className="mb-2 text-sm font-medium">I&apos;m reaching out as a</legend>
-          <div className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          <div className="no-scrollbar relative -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {ROLES.map((r) => (
               <label key={r} className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-4 text-sm transition-colors ${role === r ? "border-white bg-white text-black" : "border-[var(--color-line)] text-[var(--color-muted)] hover:border-[#6a6a75]"}`}>
                 <input type="radio" name="role" value={r} checked={role === r} onChange={() => setRole(r)} className="sr-only" />

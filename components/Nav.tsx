@@ -2,7 +2,7 @@ import { SITE } from "@/lib/site";
 
 export function Nav() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#0a0a0b]/70 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 bg-[#0a0a0b]">
       <nav aria-label="Main" className="mx-auto flex h-14 max-w-6xl sm:h-16 items-center justify-between px-5">
         <a href="#top" className="flex min-h-12 items-center gap-2.5 font-display text-base font-extrabold tracking-tight" aria-label="Martins Oyedele, back to top">
           {/* eslint-disable-next-line @next/next/no-img-element */}

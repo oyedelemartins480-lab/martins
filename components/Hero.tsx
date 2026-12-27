@@ -1,37 +1,25 @@
-import { Particles } from "./Particles";
-import { WordReveal, Reveal } from "./Reveal";
+import { Photo } from "./Photo";
+import { WordReveal } from "./Reveal";
 
 export function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden sm:items-center">
-      <Particles />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_40%,rgba(255,255,255,0.07),transparent_70%),linear-gradient(to_bottom,transparent_60%,#0a0a0b)]" />
-      <div className="relative mx-auto w-full max-w-6xl px-5 pb-8 pt-28 sm:pb-16">
-        <Reveal delay={0.1}>
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] px-3 py-1.5 text-xs text-[var(--color-muted)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-ok)]" /> Lagos, Nigeria · Building in public
-          </p>
-        </Reveal>
-        <WordReveal
-          text="Every problem in Africa is a growth opportunity waiting for a builder."
-          className="font-display max-w-5xl text-[clamp(2.55rem,7.4vw,5.6rem)] font-extrabold leading-[1.02]"
-        />
-        <Reveal delay={0.5}>
-          <p className="mt-6 max-w-2xl text-base sm:mt-8 sm:text-xl text-[var(--color-muted)] sm:text-xl">
-            I&apos;m Oyedele Martins Samuel, a computer science student in Lagos building technology for
-            Africa&apos;s biggest pain points, from fintech to agritech and beyond.
-          </p>
-        </Reveal>
-        <Reveal delay={0.65}>
-          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
-            <a href="#work" className="btn-primary">See my work</a>
-            <a href="#partner" className="btn-ghost">Partner with me</a>
-          </div>
-        </Reveal>
+    <section id="top" className="hero">
+      <div className="absolute inset-0 overflow-hidden"><div data-drift="-90" className="absolute -inset-y-16 inset-x-0"><Photo k="sunset" eager pos="62% 60%" className="hero-sky" /></div></div>
+      <div aria-hidden className="hero-shade" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/martins.webp" alt="Martins Oyedele in a plaid jacket, shirt and tie" width={827} height={999} fetchPriority="high" className="hero-me" />
+      <div aria-hidden className="hero-floor" />
+      <div className="hero-copy">
+        <WordReveal text="Every problem in Africa is a growth opportunity waiting for a builder."
+          className="font-display text-[clamp(2.3rem,10.4vw,3.3rem)] font-black leading-[0.98] lg:text-[clamp(3.4rem,5.5vw,6rem)]" />
+        <p className="hero-in mt-5 max-w-xl text-[1.02rem] leading-relaxed text-white/85 sm:text-xl lg:mt-8">
+          I&apos;m Oyedele Martins Samuel, a computer science student in Lagos building technology for Africa&apos;s biggest pain points.
+        </p>
+        <div className="hero-in mt-6 flex gap-3 lg:mt-10">
+          <a href="#work" className="btn-primary max-sm:flex-1 max-sm:!px-3">See my work</a>
+          <a href="#partner" className="btn-ghost max-sm:flex-1 max-sm:!px-3">Partner with me</a>
+        </div>
       </div>
-      <a href="#belief" aria-label="Scroll to next section" className="absolute bottom-6 left-1/2 hidden h-12 w-12 -translate-x-1/2 items-center justify-center text-[var(--color-subtle)] sm:flex">
-        <span className="block h-8 w-px animate-pulse bg-gradient-to-b from-transparent to-white/60" />
-      </a>
     </section>
   );
 }
