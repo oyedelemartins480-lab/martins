@@ -78,22 +78,19 @@ body {
 .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.15rem; border-radius: 999px; border: 1.5px solid #56565f; font-weight: 600; font-size: .95rem; transition: background-color 180ms, color 180ms, border-color 180ms; }
 .pill:hover { background: #ececef; color: #0a0a0b; border-color: #ececef; }
 
-/* Hero: Lagos at sunset, Martins in front of it */
+/* Hero: Lagos at sunset */
 .hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh; overflow: hidden; isolation: isolate; }
 .hero-sky { filter: saturate(1.1) brightness(.86); animation: sky 2.4s var(--ease-out) both; }
 @keyframes sky { from { transform: scale(1.12); filter: saturate(.4) brightness(.2); } }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, #0a0a0b 0%, rgba(10,10,11,.2) 60%, rgba(10,10,11,.35) 100%); }
-.hero-me { position: absolute; right: -1px; bottom: 19.5rem; height: 47svh; width: auto; max-width: none; filter: brightness(.96) contrast(1.04) saturate(1.05); animation: me 1.3s var(--ease-out) .25s both; }
 @keyframes me { from { opacity: 0; transform: translateY(46px); } }
-.hero-floor { position: absolute; inset: auto 0 0; height: 32rem; background: linear-gradient(to top, #0a0a0b 58%, transparent); }
+.hero-floor { position: absolute; inset: auto 0 0; height: 34rem; background: linear-gradient(to top, #0a0a0b 42%, transparent); }
 .hero-copy { position: relative; width: 100%; padding: 0 1.25rem 1.75rem; }
 .hero-in { animation: me .9s var(--ease-out) .75s both; }
 @media (min-width: 1024px) {
-  .hero { align-items: center; }
-  .hero-shade { background: linear-gradient(to right, rgba(10,10,11,.92) 0%, rgba(10,10,11,.66) 42%, rgba(10,10,11,0) 74%), linear-gradient(to top, #0a0a0b 0%, transparent 30%); }
-  .hero-me { bottom: 0; height: min(86svh, 56rem); }
+  .hero-shade { background: linear-gradient(to top, #0a0a0b 0%, rgba(10,10,11,.72) 38%, rgba(10,10,11,.12) 78%); }
   .hero-floor { height: 9rem; background: linear-gradient(to top, #0a0a0b, transparent); }
-  .hero-copy { max-width: 72rem; margin-inline: auto; padding: 5rem 1.25rem 3rem; } .hero-copy > * { max-width: 44rem; }
+  .hero-copy { max-width: 72rem; margin-inline: auto; padding: 6rem 1.25rem 4rem; }
 }
 
 /* Problem frames */
@@ -122,4 +119,4 @@ body {
 .work-phone { position: absolute; right: 8%; bottom: -26%; width: 46%; border-radius: 24px; border: 6px solid #0a0a0b; transition: translate .8s var(--ease-out); }
 .work:hover .work-phone { translate: 0 -9%; } .work:hover .work-wide { translate: -4% 0; }
 @media (min-width: 900px) { .work-grid { grid-template-columns: 1fr 1fr; gap: 5rem 2rem; margin-top: 4rem; } .work:nth-child(even) { margin-top: 7rem; margin-bottom: -7rem; } .work-grid { padding-bottom: 7rem; } .work-phone { width: 38%; } }
-@media (prefers-reduced-motion: reduce) { .step { color: #fff; } .hero-sky, .hero-me, .hero-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .step { color: #fff; } .hero-sky, .hero-in { animation: none; } }
