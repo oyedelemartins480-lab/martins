@@ -82,7 +82,7 @@ const WORK = [
 
 export function Work() {
   return (
-    <section id="work" className="mx-auto max-w-6xl scroll-mt-10 px-5 pb-20 sm:pb-36">
+    <section id="work" className="mx-auto max-w-6xl scroll-mt-28 px-5 pb-20 sm:pb-36">
       <WordReveal as="h2" text="Things I've shipped." className="font-display text-[clamp(2.4rem,6.4vw,5rem)] font-black leading-[1]" />
       <div className="work-grid">
         {WORK.map((w) => (
